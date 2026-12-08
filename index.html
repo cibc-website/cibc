@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>CIBC</title>
+
+  <style>
+
+    * {
+
+     box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f3f4f6;
+  color: #292929;
+  text-align: center;
+  padding: 30px 15px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* General headings */
+h1, h2, h3 {
+  color: #292929;
+}
+
+
+/* General cards */
+.card {
+  background: #ffffff;
+  max-width: 400px;
+  margin: 35px auto;
+  padding: 30px 26px;
+  border: 1px solid #e4e4e4;
+  border-top: 5px solid #b5122a;
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+}
+
+/* Buttons */
+button {
+  background: #b5122a;
+  color: #ffffff;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background: #920d21;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Sign-in page */
+#signInCard {
+  background: #ffffff;
+  border: 1px solid #e4e4e4;
+  border-top: 6px solid #b5122a;
+  border-radius: 15px;
+  padding: 30px 26px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+}
+
+#signInCard h1 {
+  color: #b5122a !important;
+  font-size: 29px;
+  font-weight: 800;
+}
+
+#signInCard h2 {
+  color: #333333;
+  font-size: 20px;
+}
+
+#signInCard > p {
+  color: #666666;
+  font-size: 14px;
+}
+
+
+.dashboard-label {
+  color: #b5122a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-top: 6px;
+}
+
+/* Labels and inputs */
+label,
+input {
+  display: block;
+  text-align: left;
+  margin: 0 auto 12px;
+}
+
+label {
+  max-width: 280px;
+  width: 100%;
+  color: #394150;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  max-width: 280px;
+  padding: 12px;
+  border: 1px solid #d5d9df;
+  border-radius: 8px;
+  font-size: 16px;
+  background: #ffffff;
+  color: #292929;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid rgba(181, 18, 42, 0.18);
+  border-color: #b5122a;
+}
+
+#loginMessage {
+  overflow-wrap: anywhere;
+}
+
+/* Sign-in button */
+#signInBtn {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+  cursor: pointer;
+  background: #b5122a;
+  color: #ffffff;
+  width: 100%;
+  max-width: 280px;
+}
+
+/* Dashboard container */
+#Dashboard {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 26px;
+  background: #f3f4f6;
+  border-radius: 16px;
+  color: #292929;
+  text-align: left;
+}
+
+/* Dashboard headings */
+#Dashboard h1,
+#Dashboard h2 {
+  color: #292929;
+}
+
+#Dashboard h2 {
+  font-size: 19px;
+}
+
+/* Dashboard header */
+.dashboard-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 25px;
+  text-align: left;
+}
+
+.dashboard-header h1 {
+  color: #b5122a !important;
+  font-size: 29px;
+  font-weight: 800;
+  margin: 0 0 6px;
+}
+
+.dashboard-header p {
+  color: #666666 !important;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Logout button */
+#logoutBtn {
+  background: #ffffff !important;
+  color: #b5122a !important;
+  border: 1px solid #b5122a !important;
+  border-radius: 8px;
+  padding: 11px 17px;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* Balance card */
+.balance-card {
+  background: linear-gradient(135deg, #b5122a, #850d20);
+  color: #ffffff;
+  padding: 28px 24px;
+  margin: 20px 0;
+  border-radius: 15px;
+  box-shadow: 0 8px 22px rgba(181, 18, 42, 0.16);
+  text-align: left;
+}
+
+.balance-card .balance-label {
+  color: #ffffff !important;
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 10px;
+}
+
+.balance-card .balance-amount {
+  color: #ffffff !important;
+  font-size: 34px;
+  font-weight: 800;
+  margin: 10px 0 18px;
+  overflow-wrap: anywhere;
+}
+
+.account-label {
+  color: #eeeeee;
+  font-size: 13px;
+  margin-top: 14px;
+}
+
+/* Balance visibility button */
+#Dashboard .balance-card #toggleBalanceBtn {
+  background: #ffffff !important;
+  color: #a50e25 !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 800;
+  position: relative;
+  z-index: 5;
+}
+
+/* Dashboard information cards */
+.transaction-card,
+.quick-actions-card,
+#cryptoMarket,
+#actionScreen {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+  padding: 22px;
+  margin: 20px 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.035);
+}
+
+.transaction-card h2 {
+  color: #333333;
+  margin-top: 0;
+}
+
+/* Quick actions */
+.quick-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#Dashboard .quick-actions-grid .action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 85px;
+  padding: 12px 6px;
+  margin: 0;
+  gap: 8px;
+  background: #b5122a;
+  color: #ffffff !important;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  white-space: normal;
+}
+
+#Dashboard .quick-actions-grid .action-btn:hover {
+  background: #920d21;
+}
+
+.action-icon {
+  display: block;
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* Transaction history */
+.transaction-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 4px;
+  margin: 0;
+  border-bottom: 1px solid #eeeeee;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.transaction-row:hover {
+  background: #fff5f6;
+}
+
+.transaction-name {
+  font-weight: 700;
+  color: #333333;
+}
+
+.transaction-date {
+  display: block;
+  color: #777777;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.transaction-amount {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Credit transactions - Green */
+.transaction-amount.credit {
+  color: #16804a;
+  font-weight: 700;
+}
+
+/* Debit transactions - Red */
+.transaction-amount.debit {
+  color: #d32f2f;
+  font-weight: 700;
+}
+
+/* Action screen */
+#actionScreen {
+  color: #333333;
+}
+
+#actionScreen h2 {
+  color: #b5122a;
+  margin-bottom: 10px;
+}
+
+#actionFormArea form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+#actionFormArea label {
+  display: block;
+  color: #333333;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+#actionFormArea input {
+  width: 100%;
+  max-width: 100%;
+  padding: 13px;
+  border: 1px solid #d5d9df;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+#Dashboard #actionFormArea button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 14px;
+  background: #b5122a !important;
+  color: #ffffff !important;
+  border: none;
+}
+
+#Dashboard #actionScreen > button {
+  background: #fff0f2 !important;
+  color: #a50e25 !important;
+  border: 1px solid #edc4cb;
+  padding: 10px 14px;
+}
+
+/* Crypto market */
+#cryptoMarket {
+  background: #ffffff;
+}
+
+.crypto-subtitle,
+.crypto-disclaimer {
+  color: #777777;
+  font-size: 13px;
+}
+
+.crypto-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 10px;
+  border-bottom: 1px solid #eeeeee;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.crypto-row:hover {
+  background: #fff5f6;
+}
+
+.crypto-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+.crypto-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.crypto-name {
+  display: block;
+  color: #333333;
+  font-weight: 700;
+}
+
+.crypto-symbol {
+  color: #777777;
+  font-size: 12px;
+}
+
+.crypto-price {
+  color: #333333;
+  font-weight: 700;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.crypto-change {
+  display: block;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.crypto-up {
+  color: #16804a;
+}
+
+.crypto-down {
+  color: #c0392b;
+}
+
+#cryptoMarket #refreshCryptoBtn {
+  margin-top: 16px;
+  background: #b5122a !important;
+  color: #ffffff !important;
+}
+
+/* Crypto details close button */
+#closeCryptoDetailsBtn {
+  background: #b5122a !important;
+  color: #ffffff !important;
+  opacity: 1 !important;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  position: relative;
+  z-index: 10;
+}
+
+/* Live chat */
+#Dashboard #liveChatBtn,
+#Dashboard #closeLiveChatBtn,
+#Dashboard #liveChatForm button {
+  background: #b5122a !important;
+  color: #ffffff !important;
+  border: none;
+}
+
+/* Dashboard form fields */
+#Dashboard input,
+#Dashboard select {
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid #d5d9df;
+  border-radius: 8px;
+  padding: 11px 12px;
+  font: inherit;
+  background: #ffffff;
+  color: #292929;
+}
+
+/* Hidden support control */
+#supportInboxBtn {
+  display: none !important;
+}
+
+/* Sign-in logo styling */
+.cibc-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 22px;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.cibc-logo img {
+  display: block;
+  width: 150px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+#signInCard {
+  max-width: 420px;
+  margin: 35px auto;
+  padding: 32px 28px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+}
+
+#signInCard h1 {
+  text-align: center;
+  font-size: 27px;
+  color: #292929;
+  margin-bottom: 8px;
+}
+
+#signInCard h2 {
+  text-align: center;
+  font-size: 19px;
+  margin-bottom: 24px;
+  color: #444444;
+}
+
+#signInCard label {
+  display: block;
+  margin: 14px 0 7px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+#signInCard input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+#signInBtn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 22px;
+  background: #b5122a;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#signInCard p {
+  text-align: center;
+  font-size: 12px;
+  color: #666666;
+}
+
+/* General dashboard buttons */
+#Dashboard button {
+  opacity: 1;
+  cursor: pointer;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 700px) {
+  #Dashboard {
+    margin: 8px auto;
+    padding: 15px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 24px;
+  }
+
+  .balance-card {
+    padding: 21px 17px;
+  }
+
+  .balance-card .balance-amount {
+    font-size: 28px;
+  }
+
+  .transaction-card,
+  .quick-actions-card,
+  #cryptoMarket,
+  #actionScreen {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  body {
+    padding: 18px 10px;
+  }
+
+  #signInCard {
+    padding: 23px 17px;
+  }
+
+  .quick-actions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .transaction-row {
+    font-size: 13px;
+    gap: 8px;
+  }
+
+  .transaction-amount {
+    font-size: 12px;
+  }
+
+} /* closes @media (max-width: 420px) */
+
+</style>
+
+</head>
+
+ 
+<!-- Sign-in page -->
+
+<div class="card" id="signInCard">
+
+  <div class="cibc-logo">
+
+  </div>
+
+
+<h1>Welcome to CIBC C.A</h1>
+
+<p><strong>Commercial, Wealth and personal banking financial solutions tailored to your needs</strong></p>
+
+  <h2>Sign on to CIBC Online Banking®</h2>
+
+  <label for="email"> email address</label>
+
+  <input
+
+    type="email"
+
+    id="email"
+
+    placeholder="Enter email"
+
+    autocomplete="off"
+
+  >
+
+  <label for="password"> password</label>
+
+  <input
+
+    type="password"
+
+    id="password"
+
+    placeholder="Enter password"
+
+    autocomplete="off"
+
+  >
+
+  <button type="button" id="signInBtn">SIGN IN TO CIBC</button>
+
+  <p id="loginMessage" role="status" aria-live="polite"></p>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<section id="Dashboard" style="display:none;">
+
+  <div class="dashboard-header">
+    <div>
+      <h1>CIBC</h1>
+      <p>My Account Overview</p>
+      <p id="accountOwnerName">account owner: Loading...</p>
+      
+    </div>
+
+    <button type="button" id="supportInboxBtn" style="display:none;">
+      SUPPORT INBOX
+    </button>
+
+    <button type="button" id="logoutBtn">LOG OUT</button>
+
+    <button type="button" id="liveChatBtn">
+      💬 LIVE CHAT
+    </button>
+  </div>
+
+  <!-- BALANCE CARD -->
+
+  <div class="balance-card">
+
+    <p class="balance-label">Available balance</p>
+
+    <h2 class="balance-amount" id="balanceAmount">
+      $563,628.02 CAD
+    </h2>
+
+    <button type="button" id="toggleBalanceBtn">
+      HIDE BALANCE
+    </button>
+
+  
+  </div>
+
+  <!-- QUICK ACTIONS -->
+
+  <div class="quick-actions-card">
+
+    <h2>Quick Actions</h2>
+
+    <p class="crypto-subtitle">
+      Services
+      </p>
+      
+    <div class="quick-actions-grid">
+
+      <button type="button" class="action-btn"
+        onclick="showAction('Transfer')">
+        <span class="action-icon">↗️</span>
+        <span>Transfer</span>
+      </button>
+
+      <button type="button" class="action-btn"
+        onclick="showAction('Withdraw')">
+        <span class="action-icon">↓</span>
+        <span>Withdraw</span>
+      </button>
+
+      <button type="button" class="action-btn"
+        onclick="showAction('Savings')">
+        <span class="action-icon">▣</span>
+        <span>Savings</span>
+      </button>
+
+      <button type="button" class="action-btn"
+        onclick="showAction('Investment')">
+        <span class="action-icon">↗</span>
+        <span>Investment</span>
+      </button>
+
+      <button type="button" class="action-btn"
+        onclick="showAction('Betting')">
+        <span class="action-icon">◎</span>
+        <span>Betting</span>
+      </button>
+
+      <button type="button" class="action-btn"
+        onclick="showAction('Statement')">
+        <span class="action-icon">▤</span>
+        <span>Statement</span>
+      </button>
+
+      <button type="button" class="action-btn"
+        onclick="showAction('Pay Bills')">
+        <span class="action-icon">▤</span>
+        <span>Pay Bills</span>
+      </button>
+
+    </div>
+
+    <p id="actionMessage" role="status" aria-live="polite"></p>
+
+  </div>
+
+  <!-- LIVE CHAT -->
+
+  <div id="liveChatPanel" class="transaction-card"
+       style="display:none;">
+
+    <div style="display:flex; justify-content:space-between;
+                align-items:center; gap:12px;">
+
+      <h2>CIBC Live Chat</h2>
+
+      <button type="button" id="closeLiveChatBtn">
+        CLOSE ✕
+      </button>
+
+    </div>
+
+    <p>Customer support conversation</p>
+
+    <div id="chatMessages" aria-live="polite"
+         style="min-height:150px; max-height:300px;
+                overflow-y:auto; padding:12px;
+                background:#f5f5f5; border-radius:10px;">
+
+      <p>Welcome to the CIBC chat. How can we help you?</p>
+
+    </div>
+
+    <form id="liveChatForm"
+          style="display:flex; gap:8px; margin-top:12px;">
+
+      <input id="liveChatInput"
+             type="text"
+             placeholder="Type your message..."
+             maxlength="1000"
+             required
+             style="flex:1; min-width:0;">
+
+      <button type="submit">SEND</button>
+
+    </form>
+
+    <p id="liveChatStatus" role="status" aria-live="polite">
+      your messages are connecting to a support agent.
+    </p>
+
+  </div>
+
+    <!-- Live Crypto Market -->
+
+<div class="transaction-card" id="cryptoMarket">
+
+  <h2>Live Crypto Market</h2>
+
+  <p class="crypto-subtitle">
+
+    Cryptocurrency prices in CAD
+
+  </p>
+
+  <p id="cryptoStatus" role="status" aria-live="polite">
+
+  Loading market prices...
+
+</p>
+
+<p id="cryptoLastUpdated">Last updated: Waiting for prices...</p>
+
+<div id="cryptoList"></div>
+
+<div id="cryptoDetails" class="transaction-card" style="display:none;">
+
+  <h2 id="cryptoDetailName">Cryptocurrency details</h2>
+
+  <p>Current price: <strong id="cryptoDetailPrice"></strong></p>
+
+  <p>24-hour change: <strong id="cryptoDetailChange"></strong></p>
+
+  <button type="button" id="closeCryptoDetailsBtn">
+
+    CLOSE DETAILS
+
+  </button>
+
+</div>
+
+  <button type="button" id="refreshCryptoBtn">
+
+    REFRESH PRICES
+
+  </button>
+
+  <p class="crypto-disclaimer">
+
+    Market data is for information only and may be delayed.
+
+  </p>
+
+</div>
+
+   <div class="transaction-card" id="transactionHistory">
+
+  <h2>Recent Transactions</h2>
+
+
+  <h3>October 2026</h3>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">TikTok Pte. Ltd</span>
+      <span class="transaction-date">Oct 28 , 2026</span>
+    </div>
+    <span class="transaction-amount credit">+$2,320.50</span>
+  </div>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">Tax Payment</span>
+      <span class="transaction-date">Oct 21, 2026</span>
+    </div>
+    <span class="transaction-amount debit">−$1,500.00</span>
+  </div>
+
+  <h3>July 2026</h3>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">Contract Deposit</span>
+      <span class="transaction-date">Jul 02, 2026</span>
+    </div>
+    <span class="transaction-amount credit">+$150,805.07</span>
+  </div>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">TikTok Pte. Ltd</span>
+      <span class="transaction-date">Jul 02, 2026</span>
+    </div>
+    <span class="transaction-amount credit">+$1,874.00</span>
+  </div>
+
+  <h3>March 2026</h3>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">Transfer</span>
+      <span class="transaction-date">Mar 23, 2026</span>
+    </div>
+    <span class="transaction-amount debit">−$32,005.00</span>
+  </div>
+
+  <h3>January 2026</h3>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">Wire Transfer</span>
+      <span class="transaction-date">Jan 24, 2026</span>
+    </div>
+    <span class="transaction-amount debit">−$25,405.00</span>
+  </div>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">TikTok Pte. Ltd</span>
+      <span class="transaction-date">Jan 24, 2026</span>
+    </div>
+    <span class="transaction-amount credit">+$2,915.35</span>
+  </div>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">E-Transfer</span>
+      <span class="transaction-date">Jan 22, 2026</span>
+    </div>
+    <span class="transaction-amount debit">−$2,180.50</span>
+  </div>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">Tax Payment</span>
+      <span class="transaction-date">Jan 21, 2026</span>
+    </div>
+    <span class="transaction-amount debit">−$48,000.00</span>
+  </div>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">Contract Deposit</span>
+      <span class="transaction-date">Jan 12, 2026</span>
+    </div>
+    <span class="transaction-amount credit">+$320,000.06</span>
+  </div>
+
+  <h3>November 2025</h3>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">Wire Transfer</span>
+      <span class="transaction-date">Nov 07, 2025</span>
+    </div>
+    <span class="transaction-amount debit">−$87,805.50</span>
+  </div>
+
+  <h3>October 2025</h3>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">Heavy Wrenching Diesel Ltd</span>
+      <span class="transaction-date">Oct 20, 2025</span>
+    </div>
+    <span class="transaction-amount credit">+$7,320.05</span>
+  </div>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">Tax Payment</span>
+      <span class="transaction-date">Oct 18, 2025</span>
+    </div>
+    <span class="transaction-amount debit">−$27,030.00</span>
+  </div>
+
+  <h3>August 2025</h3>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">Contract Deposit</span>
+      <span class="transaction-date">Aug 22, 2025</span>
+    </div>
+    <span class="transaction-amount credit">+$180,200.00</span>
+  </div>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">Dr Appointment</span>
+      <span class="transaction-date">Aug 15, 2025</span>
+    </div>
+    <span class="transaction-amount debit">−$104.26</span>
+  </div>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">TikTok Pte. Ltd</span>
+      <span class="transaction-date">Aug 12, 2025</span>
+    </div>
+    <span class="transaction-amount credit">+$2,320.05</span>
+  </div>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">Bonus Payment Deposit</span>
+      <span class="transaction-date">Aug 08, 2025</span>
+    </div>
+    <span class="transaction-amount credit">+$20,820.05</span>
+  </div>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">Total Truck and Trailer Repair</span>
+      <span class="transaction-date">Aug 03, 2025</span>
+    </div>
+    <span class="transaction-amount credit">+$8,520.00</span>
+  </div>
+
+  <h3>June 2025</h3>
+
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">E-Transfer</span>
+      <span class="transaction-date">Jun 21, 2025</span>
+    </div>
+    <span class="transaction-amount debit">−$2,403.00</span>
+  </div>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">Lucky Truck and Trailer Repair</span>
+      <span class="transaction-date">Jun 12, 2025</span>
+    </div>
+    <span class="transaction-amount credit">+$12,320.05</span>
+  </div>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">Dr Appointment</span>
+      <span class="transaction-date">Jun 09, 2025</span>
+    </div>
+    <span class="transaction-amount debit">−$104.06</span>
+  </div>
+
+  <h3>March 2025</h3>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">TikTok Pte. Ltd</span>
+      <span class="transaction-date">Mar 12, 2025</span>
+    </div>
+    <span class="transaction-amount credit">+$3,010.08</span>
+  </div>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">Transfer to Kroger</span>
+      <span class="transaction-date">Mar 07, 2025</span>
+    </div>
+    <span class="transaction-amount debit">−$1,535.50</span>
+  </div>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">Fundraiser Deposit</span>
+      <span class="transaction-date">Mar 02, 2025</span>
+    </div>
+    <span class="transaction-amount credit">+$720.09</span>
+  </div>
+
+  <h3>February 2025</h3>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">ATM Withdrawal</span>
+      <span class="transaction-date">Feb 21, 2025</span>
+    </div>
+    <span class="transaction-amount debit">−$5,200.00</span>
+  </div>
+
+  <div class="transaction-row">
+    <div>
+      <span class="transaction-name">Fastway Mobile Heavy Duty Truck Repair</span>
+      <span class="transaction-date">Feb 15, 2025</span>
+    </div>
+    <span class="transaction-amount credit">+$7,225.49</span>
+  </div>
+
+</div>
+
+<!-- Action screens -->
+
+<div id="actionScreen" class="transaction-card" style="display:none;">
+
+  <button type="button" onclick="closeActionScreen()">
+    ← Back to Dashboard
+  </button>
+
+  <h2 id="actionTitle">Action</h2>
+
+  <p id="actionDescription"></p>
+
+  <div id="actionFormArea"></div>
+
+  <p id="actionResult" role="status" aria-live="polite"></p>
+
+</div>
+  </section>
+
+  <section id="supportInboxScreen" style="display: none;">
+
+  <div class="transaction-card">
+
+    <h2>CIBC Support Inbox</h2>
+
+    <p>Customer conversations</p>
+
+    <button type="button" id="backToDashboardBtn">
+
+      BACK TO DASHBOARD
+
+    </button>
+
+    <div id="supportConversationList" style="margin-top: 20px;">
+
+      <p>Select a conversation to view messages.</p>
+
+    </div>
+
+    <hr>
+
+    <h3 id="supportCustomerTitle">Customer messages</h3>
+
+    <div id="supportConversationMessages"
+
+         aria-live="polite"
+
+         style="min-height: 150px; max-height: 350px; overflow-y: auto; padding: 12px; background: #f3f6fc; border-radius: 10px;">
+
+      <p>No conversation selected.</p>
+
+    </div>
+
+    <form id="supportReplyForm"
+
+          style="display: flex; gap: 8px; margin-top: 12px;">
+
+      <input id="supportReplyInput"
+
+             type="text"
+
+             placeholder="Write a reply..."
+
+             maxlength="1000"
+
+             required
+
+             style="flex: 1; min-width: 0;">
+
+      <button type="submit">SEND REPLY</button>
+
+    </form>
+
+    <p id="supportInboxStatus" role="status" aria-live="polite"></p>
+
+  </div>
+
+</section>
+
+  <!-- Supabase library: load before the application script -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+
+   
+const SUPABASE_URL =
+  'https://czhhqyabpwbjixupptvg.supabase.co';
+
+const SUPABASE_PUBLISHABLE_KEY =
+  'sb_publishable_iKxP5cOptYKNEScnn-rAbQ_exUbK44x';
+
+const signInBtn = document.getElementById('signInBtn');
+const loginMessage = document.getElementById('loginMessage');
+const signInCard = document.getElementById('signInCard');
+const dashboard = document.getElementById('Dashboard');
+const logoutBtn = document.getElementById('logoutBtn');
+const balanceAmount = document.getElementById('balanceAmount');
+const toggleBalanceBtn = document.getElementById('toggleBalanceBtn');
+
+const accountOwnerName = document.getElementById('accountOwnerName');
+
+async function loadAccountOwnerName() {
+  if (!supabaseClient || !accountOwnerName) return;
+
+  const { data: { user }, error } =
+    await supabaseClient.auth.getUser();
+
+  if (error || !user) {
+    accountOwnerName.textContent = 'Account owner';
+    return;
+  }
+
+  const fullName =
+    user.user_metadata?.full_name ||
+    user.user_metadata?.name ||
+    user.user_metadata?.display_name;
+
+  accountOwnerName.textContent = fullName
+    ? 'Account owner: ' + fullName
+    : 'Account owner: HILARI VANWART';
+}
+
+let supabaseClient = null;
+let balanceHidden = false;
+const originalBalance = balanceAmount
+  ? balanceAmount.textContent.trim()
+  : '';
+
+try {
+  if (!window.supabase) {
+    throw new Error('Supabase library did not load.');
+  }
+
+  supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+} catch (error) {
+  console.error('Supabase setup error:', error);
+  loginMessage.textContent =
+    'Unable to initialize sign-in. Check your connection and settings.';
+  loginMessage.style.color = 'red';
+  signInBtn.disabled = true;
+}
+
+const actionDefinitions = {
+  Transfer: {
+    title: 'Transfer Money',
+    description: 'Enter the recipient and transfer details.',
+    fields: [
+      { name: 'recipient', label: 'Recipient name', type: 'text', required: true },
+      { name: 'account', label: 'Recipient account', type: 'text', required: true },
+      { name: 'amount', label: 'Amount', type: 'number', required: true }
+    ]
+  },
+
+  Withdraw: {
+    title: 'Withdraw Funds',
+    description: 'Enter your withdrawal request details.',
+    fields: [
+      { name: 'method', label: 'Withdrawal method', type: 'text', required: true },
+      { name: 'amount', label: 'Amount', type: 'number', required: true }
+    ]
+  },
+
+  Savings: {
+    title: 'Savings Goals',
+    description: 'Set a target for your savings.',
+    fields: [
+      { name: 'goal', label: 'Savings goal', type: 'text', required: true },
+      { name: 'target', label: 'Target amount', type: 'number', required: true },
+      { name: 'date', label: 'Target date', type: 'date', required: true }
+    ]
+  },
+
+  Investment: {
+    title: 'Investment',
+    description: 'Review investment options.',
+    fields: [
+      { name: 'plan', label: 'Investment plan', type: 'text', required: true },
+      { name: 'amount', label: 'Amount to invest', type: 'number', required: true }
+    ]
+  },
+
+  Betting: {
+    title: 'Betting',
+    description: ' betting request form.',
+    fields: [
+      { name: 'provider', label: 'Provider', type: 'text', required: true }
+    ]
+  },
+
+  Statement: {
+    title: 'Account Statement',
+    description: 'Choose a date range for your statement request.',
+    fields: [
+      { name: 'startDate', label: 'Start date', type: 'date', required: true },
+      { name: 'endDate', label: 'End date', type: 'date', required: true }
+    ]
+  },
+
+  'Pay Bills': {
+    title: 'Pay Bills',
+    description: 'Enter your bill details.',
+    fields: [
+      { name: 'billType', label: 'Bill type', type: 'text', required: true },
+      { name: 'reference', label: 'Bill reference', type: 'text', required: true },
+      { name: 'amount', label: 'Amount', type: 'number', required: true }
+    ]
+  }
+};
+
+function showActionMessage(message) {
+  const result = document.getElementById('actionResult');
+  if (result) result.textContent = message;
+}
+
+function showActionScreen(action) {
+  const config = actionDefinitions[action];
+
+  if (!config) {
+    showActionMessage('This feature is not configured yet.');
+    return;
+  }
+
+  const screen = document.getElementById('actionScreen');
+  const title = document.getElementById('actionTitle');
+  const description = document.getElementById('actionDescription');
+  const formArea = document.getElementById('actionFormArea');
+
+  if (!screen || !title || !description || !formArea) {
+    console.error('Action screen HTML elements are missing.');
+    return;
+  }
+
+  title.textContent = config.title;
+  description.textContent = config.description;
+  formArea.replaceChildren();
+  showActionMessage('');
+
+  const form = document.createElement('form');
+
+  config.fields.forEach(function (field) {
+    const label = document.createElement('label');
+    label.htmlFor = 'action-' + field.name;
+    label.textContent = field.label;
+
+    const input = document.createElement('input');
+    input.id = label.htmlFor;
+    input.name = field.name;
+    input.type = field.type;
+    input.required = field.required;
+    input.autocomplete = 'off';
+
+    input.placeholder = field.type === 'number'
+      ? 'Enter amount'
+      : field.type === 'date'
+        ? 'Select date'
+        : 'Enter ' + field.label.toLowerCase();
+
+    if (field.type === 'number') {
+      input.min = '0.01';
+      input.step = '0.01';
+    }
+
+    form.append(label, input);
+  });
+
+  const submit = document.createElement('button');
+  submit.type = 'submit';
+  submit.textContent = 'Submit Request';
+  form.appendChild(submit);
+
+ form.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const values = Object.fromEntries(
+      new FormData(form).entries()
+    );
+
+    console.log('request:', {
+      action: action,
+      fields: values
+    });
+
+    showActionMessage(
+      action + ' request recorded and is ' +
+      'currently pending. To proceed with the release of your funds, you must first make a $20,500.00 TAX payment through the link below!.'
+    );
+
+    const result = document.getElementById('actionResult');
+
+    if (result) {
+      const paymentInfo = document.createElement('p');
+      const paymentLink = document.createElement('a');
+
+      paymentLink.href = 'https://res.cloudinary.com/gtkxxecp/image/upload/f_auto,q_auto/IMG_7715';
+      paymentLink.textContent = 'View reference image';
+      paymentLink.target = '_blank';
+      paymentLink.rel = 'noopener noreferrer';
+
+      paymentInfo.appendChild(paymentLink);
+      result.appendChild(paymentInfo);
+    }
+  });
+
+  formArea.appendChild(form);
+
+  const quickActions = document.querySelector('.quick-actions-card');
+  const transactions = document.getElementById('transactionHistory');
+
+  if (quickActions) quickActions.style.display = 'none';
+  if (transactions) transactions.style.display = 'none';
+
+  screen.style.display = 'block';
+  screen.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function showAction(action) {
+  showActionScreen(action);
+}
+
+function closeActionScreen() {
+  const screen = document.getElementById('actionScreen');
+  const quickActions = document.querySelector('.quick-actions-card');
+  const transactions = document.getElementById('transactionHistory');
+  const formArea = document.getElementById('actionFormArea');
+
+  if (screen) screen.style.display = 'none';
+  if (quickActions) quickActions.style.display = 'block';
+  if (transactions) transactions.style.display = 'block';
+  if (formArea) formArea.replaceChildren();
+
+  showActionMessage('');
+}
+
+function showTransactionDetails(row) {
+  const name = row.querySelector('.transaction-name');
+  const date = row.querySelector('.transaction-date');
+  const amount = row.querySelector('.transaction-amount');
+
+  if (!name || !date || !amount) return;
+
+  const screen = document.getElementById('actionScreen');
+  const title = document.getElementById('actionTitle');
+  const description = document.getElementById('actionDescription');
+  const formArea = document.getElementById('actionFormArea');
+
+  if (!screen || !title || !description || !formArea) return;
+
+  title.textContent = 'Transaction Details';
+  description.textContent = 'transaction information.';
+  formArea.replaceChildren();
+  showActionMessage('');
+
+  const details = [
+    ['Description', name.textContent.trim()],
+    ['Date', date.textContent.trim()],
+    ['Amount', amount.textContent.trim()],
+    [
+      'Type',
+      amount.classList.contains('credit') ? 'Credit' : 'Debit'
+    ]
+  ];
+
+  details.forEach(function (item) {
+    const line = document.createElement('p');
+    const label = document.createElement('strong');
+
+    label.textContent = item[0] + ': ';
+    line.append(label, document.createTextNode(item[1]));
+    formArea.appendChild(line);
+  });
+
+  const quickActions = document.querySelector('.quick-actions-card');
+  const history = document.getElementById('transactionHistory');
+
+  if (quickActions) quickActions.style.display = 'none';
+  if (history) history.style.display = 'none';
+
+  screen.style.display = 'block';
+  screen.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Make each transaction row clickable.
+document.querySelectorAll('#transactionHistory .transaction-row')
+  .forEach(function (row) {
+    row.style.cursor = 'pointer';
+    row.setAttribute('tabindex', '0');
+    row.setAttribute('role', 'button');
+
+    row.addEventListener('click', function () {
+      showTransactionDetails(row);
+    });
+
+    row.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        showTransactionDetails(row);
+      }
+    });
+  });
+
+// Hide or show the balance.
+if (balanceAmount && toggleBalanceBtn) {
+  toggleBalanceBtn.addEventListener('click', function () {
+    balanceHidden = !balanceHidden;
+
+    balanceAmount.textContent = balanceHidden
+      ? '••••••••'
+      : originalBalance;
+
+    toggleBalanceBtn.textContent = balanceHidden
+      ? 'SHOW BALANCE'
+      : 'HIDE BALANCE';
+  });
+}
+
+// Sign in with Supabase Authentication.
+signInBtn.addEventListener('click', async function () {
+  if (!supabaseClient) {
+    loginMessage.textContent =
+      'Sign-in is unavailable. Check the Supabase setup.';
+    loginMessage.style.color = 'red';
+    return;
+  }
+
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+
+  if (!email || !password) {
+    loginMessage.textContent = 'Please enter your email and password.';
+    loginMessage.style.color = 'red';
+    return;
+  }
+
+  signInBtn.disabled = true;
+  signInBtn.textContent = 'SIGNING IN...';
+  loginMessage.textContent = '';
+
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if (error) {
+      loginMessage.textContent =
+        'Sign-in failed. Check your credentials and email confirmation.';
+      loginMessage.style.color = 'red';
+      return;
+    }
+
+    if (data.user) {
+      signInCard.style.display = 'none';
+      dashboard.style.display = 'block';
+
+      await loadAccountOwnerName();
+    }
+
+  } catch (error) {
+    console.error('Sign-in error:', error);
+    loginMessage.textContent =
+      'Unable to connect. Please check your internet connection.';
+    loginMessage.style.color = 'red';
+  } finally {
+    signInBtn.disabled = false;
+    signInBtn.textContent = 'SIGN IN';
+  }
+});
+
+// Log out.
+logoutBtn.addEventListener('click', async function () {
+  if (!supabaseClient) return;
+
+  logoutBtn.disabled = true;
+
+  try {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+      alert('Unable to log out. Please try again.');
+      return;
+    }
+
+    dashboard.style.display = 'none';
+    signInCard.style.display = 'block';
+    loginMessage.textContent = 'You have logged out successfully.';
+    loginMessage.style.color = 'green';
+    document.getElementById('password').value = '';
+  } catch (error) {
+    console.error('Logout error:', error);
+    alert('Unable to log out. Please try again.');
+  } finally {
+    logoutBtn.disabled = false;
+  }
+});
+
+
+const CRYPTO_FUNCTION_URL =
+  "https://upnngkohlomatpsdqerz.supabase.co/functions/v1/crypto-prices";
+
+  const cryptoLastUpdated = document.getElementById("cryptoLastUpdated");
+  const cryptoStatus = document.getElementById("cryptoStatus");
+const cryptoList = document.getElementById("cryptoList");
+const refreshCryptoBtn = document.getElementById("refreshCryptoBtn");
+const cryptoDetails = document.getElementById("cryptoDetails");
+
+ async function loadCryptoPrices() {
+  if (!cryptoStatus || !cryptoList || !refreshCryptoBtn) {
+    console.error("Crypto market HTML elements are missing.");
+    return;
+  }
+
+  cryptoStatus.textContent = "Loading market prices...";
+  refreshCryptoBtn.disabled = true;
+  try {
+    const response = await fetch(CRYPTO_FUNCTION_URL);
+
+    if (!response.ok) {
+      throw new Error("Function returned " + response.status);
+    }
+
+    const coins = await response.json();
+    cryptoList.replaceChildren();
+
+    coins.forEach(function (coin) {
+      const row = document.createElement("div");
+      row.className = "crypto-row";
+
+      const logo = document.createElement("img");
+      logo.className = "crypto-logo";
+      logo.src = coin.image;
+      logo.alt = coin.name + " logo";
+
+      const info = document.createElement("div");
+      info.className = "crypto-info";
+
+      const name = document.createElement("span");
+      name.className = "crypto-name";
+      name.textContent = coin.name;
+
+      const symbol = document.createElement("span");
+      symbol.className = "crypto-symbol";
+      symbol.textContent = coin.symbol.toUpperCase();
+
+      info.append(name, symbol);
+
+      const priceInfo = document.createElement("div");
+      priceInfo.className = "crypto-price";
+
+      const price = document.createElement("div");
+      price.textContent = new Intl.NumberFormat("en-CA", {
+        style: "currency",
+        currency: "CAD",
+        maximumFractionDigits: coin.current_price < 1 ? 6 : 2
+      }).format(coin.current_price);
+
+      const change = document.createElement("span");
+      const percentage = coin.price_change_percentage_24h;
+
+      change.className =
+        "crypto-change " + (percentage >= 0 ? "crypto-up" : "crypto-down");
+
+      change.textContent =
+        (percentage > 0 ? "+" : "") +
+        percentage.toFixed(2) +
+        "% (24h)";
+
+      priceInfo.append(price, change);
+row.append(logo, info, priceInfo);
+
+// Make this cryptocurrency row clickable
+row.setAttribute("role", "button");
+row.setAttribute("tabindex", "0");
+row.setAttribute("aria-label", "View details for " + coin.name);
+row.style.cursor = "pointer";
+
+function openCoinDetails() {
+  const details = cryptoDetails;
+if (!details) return;
+  details.style.display = "block";
+
+  document.getElementById("cryptoDetailName").textContent =
+    coin.name + " (" + coin.symbol.toUpperCase() + ")";
+
+  document.getElementById("cryptoDetailPrice").textContent =
+    price.textContent;
+
+  document.getElementById("cryptoDetailChange").textContent =
+    change.textContent;
+
+  details.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+row.addEventListener("click", openCoinDetails);
+
+row.addEventListener("keydown", function (event) {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    openCoinDetails();
+  }
+});
+
+cryptoList.appendChild(row);
+    });
+
+    cryptoStatus.textContent = "Live market prices loaded.";
+    cryptoLastUpdated.textContent =
+  "Last updated: " +
+  new Date().toLocaleTimeString();
+  } catch (error) {
+    console.error(error);
+    cryptoStatus.textContent = "Unable to load market prices.";
+  } finally {
+    refreshCryptoBtn.disabled = false;
+  }
+}
+
+refreshCryptoBtn.addEventListener("click", loadCryptoPrices);
+loadCryptoPrices();
+setInterval(loadCryptoPrices, 60000);
+
+const liveChatBtn = document.getElementById("liveChatBtn");
+const closeLiveChatBtn = document.getElementById("closeLiveChatBtn");
+const liveChatPanel = document.getElementById("liveChatPanel");
+const liveChatForm = document.getElementById("liveChatForm");
+const liveChatInput = document.getElementById("liveChatInput");
+const chatMessages = document.getElementById("chatMessages");
+const liveChatStatus = document.getElementById("liveChatStatus");
+const closeCryptoDetailsBtn =
+  document.getElementById("closeCryptoDetailsBtn");
+
+let supportMessageChannel = null;
+let currentChatUserId = null;
+
+function addChatMessage(message, isMine) {
+  const line = document.createElement("p");
+  const sender = document.createElement("strong");
+
+  sender.textContent = isMine ? "You: " : "Support: ";
+  line.appendChild(sender);
+  line.appendChild(document.createTextNode(message.message));
+
+  line.style.padding = "8px 12px";
+  line.style.borderRadius = "10px";
+  line.style.background = isMine ? "#e4efff" : "#ffffff";
+  line.style.textAlign = isMine ? "right" : "left";
+
+  line.dataset.messageId = message.id;
+  chatMessages.appendChild(line);
+}
+
+async function loadSupportMessages() {
+  if (!supabaseClient) return;
+
+  const { data: { user }, error: userError } =
+    await supabaseClient.auth.getUser();
+
+  if (userError || !user) {
+    liveChatStatus.textContent =
+      "Please sign in again to use customer support.";
+    return;
+  }
+
+  currentChatUserId = user.id;
+  chatMessages.replaceChildren();
+
+  const { data, error } = await supabaseClient
+    .from("support_messages")
+    .select("id, user_id, message, sender_role, created_at")
+    .eq("user_id", currentChatUserId)
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    console.error("Loading support messages failed:", error);
+    liveChatStatus.textContent =
+      "Unable to load messages. Please try again.";
+    return;
+  }
+
+  data.forEach(function (message) {
+    addChatMessage(
+      message,
+      message.sender_role === "customer"
+    );
+  });
+
+  liveChatStatus.textContent = "Connected to customer support.";
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+
+  if (supportMessageChannel) {
+    await supabaseClient.removeChannel(supportMessageChannel);
+  }
+
+  supportMessageChannel = supabaseClient
+    .channel("customer-support-" + currentChatUserId)
+    .on(
+      "postgres_changes",
+      {
+        event: "INSERT",
+        schema: "public",
+        table: "support_messages",
+        filter: "user_id=eq." + currentChatUserId
+      },
+      function (payload) {
+        if (!chatMessages.querySelector(
+          '[data-message-id="' + payload.new.id + '"]'
+        )) {
+          addChatMessage(
+            payload.new,
+            payload.new.sender_role === "customer"
+          );
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+      }
+    )
+    .subscribe();
+}
+
+liveChatBtn.addEventListener("click", async function () {
+  liveChatPanel.style.display = "block";
+  liveChatPanel.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+  await loadSupportMessages();
+  liveChatInput.focus();
+});
+
+closeLiveChatBtn.addEventListener("click", function () {
+  liveChatPanel.style.display = "none";
+});
+
+liveChatForm.addEventListener("submit", async function (event) {
+  event.preventDefault();
+
+  const message = liveChatInput.value.trim();
+  if (!message) return;
+
+  if (!supabaseClient || !currentChatUserId) {
+    liveChatStatus.textContent =
+      "Open Live Chat again after signing in.";
+    return;
+  }
+
+  const sendButton = liveChatForm.querySelector(
+    'button[type="submit"]'
+  );
+
+  sendButton.disabled = true;
+  liveChatStatus.textContent = "Sending message...";
+
+  const { error } = await supabaseClient
+    .from("support_messages")
+    .insert({
+      user_id: currentChatUserId,
+      message: message,
+      sender_role: "customer"
+    });
+
+  sendButton.disabled = false;
+
+  if (error) {
+    console.error("Sending support message failed:", error);
+    liveChatStatus.textContent =
+      "Message could not be sent. Please try again.";
+    return;
+  }
+
+  liveChatInput.value = "";
+  liveChatStatus.textContent = "Message sent to customer support.";
+  await loadSupportMessages();
+});
+
+if (closeCryptoDetailsBtn) {
+  closeCryptoDetailsBtn.addEventListener("click", function () {
+    document.getElementById("cryptoDetails").style.display = "none";
+  });
+}
+ 
+async function checkSupportAgent() {
+  const button = document.getElementById("supportInboxBtn");
+
+  if (!button || !supabaseClient) return;
+
+  button.style.display = "none";
+
+  const { data: { user }, error: userError } =
+    await supabaseClient.auth.getUser();
+
+  if (userError || !user) return;
+
+  const { data, error } = await supabaseClient
+    .from("support_agents")
+    .select("user_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Support-agent check failed:", error);
+    return;
+  }
+
+  if (data) {
+    button.style.display = "inline-block";
+  }
+}
+
+checkSupportAgent();
+
+supabaseClient.auth.onAuthStateChange(function (event, session) {
+  if (event === "SIGNED_IN" || event === "SIGNED_OUT") {
+    setTimeout(checkSupportAgent, 0);
+  }
+});
+
+const supportInboxScreen =
+  document.getElementById("supportInboxScreen");
+
+const backToDashboardBtn =
+  document.getElementById("backToDashboardBtn");
+
+const inboxButton =
+  document.getElementById("supportInboxBtn");
+
+if (inboxButton && supportInboxScreen && dashboard) {
+  inboxButton.addEventListener("click", function () {
+    supportInboxScreen.style.display = "block";
+    dashboard.style.display = "none";
+
+    supportInboxScreen.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  });
+}
+
+if (backToDashboardBtn && supportInboxScreen && dashboard) {
+  backToDashboardBtn.addEventListener("click", function () {
+    supportInboxScreen.style.display = "none";
+    dashboard.style.display = "block";
+
+    dashboard.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  });
+}
+  </script>
+
+</body>
+
+</html>
